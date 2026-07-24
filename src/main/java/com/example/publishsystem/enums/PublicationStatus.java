@@ -1,4 +1,4 @@
-package com.example.publishsystem;
+package com.example.publishsystem.enums;
 
 public enum PublicationStatus {
     ACTIVE,

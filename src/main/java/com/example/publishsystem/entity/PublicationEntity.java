@@ -1,37 +1,38 @@
-package com.example.publishsystem;
+package com.example.publishsystem.entity;
 
+import com.example.publishsystem.enums.PublicationStatus;
 import jakarta.persistence.*;
 
 import java.time.LocalDate;
 
-@Table(name="publications")
+@Table(name = "publications")
 @Entity
 public class PublicationEntity {
     @Id
-    @Column(name="id")
+    @Column(name = "id")
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @Column(name="user_ID")
+    @Column(name = "user_ID")
     private Long userID;
 
-    @Column(name="category")
+    @Column(name = "category")
     private String category;
 
-    @Column(name="creation_Date")
+    @Column(name = "creation_Date")
     private LocalDate creationDate;
 
-    @Column(name="name")
+    @Column(name = "name")
     private String name;
 
-    @Column(name="description")
+    @Column(name = "description")
     private String description;
 
-    @Column(name="price")
+    @Column(name = "price")
     private Long price;
 
     @Enumerated(EnumType.STRING)
-    @Column(name="status")
+    @Column(name = "status")
     private PublicationStatus status;
 
     public PublicationEntity() {
@@ -112,7 +113,11 @@ public class PublicationEntity {
         this.status = status;
     }
 
-    public String getCategory() {return category;}
+    public String getCategory() {
+        return category;
+    }
 
-    public void setCategory(String category) {this.category = category;}
+    public void setCategory(String category) {
+        this.category = category;
+    }
 }

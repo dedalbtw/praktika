@@ -1,4 +1,7 @@
-package com.example.publishsystem;
+package com.example.publishsystem.records;
+
+import com.example.publishsystem.enums.UserRole;
+import com.example.publishsystem.enums.UserStatus;
 
 public record User(
         Long id,

@@ -1,5 +1,7 @@
-package com.example.publishsystem;
+package com.example.publishsystem.controller;
 
+import com.example.publishsystem.records.Publication;
+import com.example.publishsystem.service.PublishingService;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.web.bind.annotation.*;
@@ -23,7 +25,7 @@ public class PublishingController {
     public Publication getPublicationByID(
             @PathVariable("ID") Long ID
     ) {
-        log.info("called getPublicationByID:"+ID);
+        log.info("called getPublicationByID:" + ID);
         return publishingService.getPublicationByID(ID);
     }
 
@@ -38,7 +40,7 @@ public class PublishingController {
     @PostMapping
     public Publication createPublication(
             @RequestBody Publication publication
-    ){
+    ) {
         log.info("called createPublication");
         return publishingService.createPublication(publication);
     }
@@ -48,7 +50,7 @@ public class PublishingController {
     public Publication updatePublication(
             @PathVariable("ID") Long ID,
             @RequestBody Publication publication
-    ){
+    ) {
         log.info("called updatePublication");
         var updatedPublication = publishingService.updatePublication(ID, publication);
         return updatedPublication;
@@ -58,12 +60,11 @@ public class PublishingController {
     @DeleteMapping("/{ID}")
     public void deletePublication(
             @PathVariable("ID") Long ID
-    ){
+    ) {
         log.info("called deletePublication");
-        try{
+        try {
             publishingService.deletePublication(ID);
-        }
-        catch(NoSuchElementException e){
+        } catch (NoSuchElementException e) {
             return;
         }
     }
@@ -72,7 +73,7 @@ public class PublishingController {
     @PostMapping("/{ID}/approve")
     public Publication approvePublication(
             @PathVariable("ID") Long ID
-    ){
+    ) {
         log.info("called approvePublication");
         var publication = publishingService.approvePublication(ID);
         return publication;

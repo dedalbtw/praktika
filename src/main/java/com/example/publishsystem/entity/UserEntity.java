@@ -1,5 +1,7 @@
-package com.example.publishsystem;
+package com.example.publishsystem.entity;
 
+import com.example.publishsystem.enums.UserRole;
+import com.example.publishsystem.enums.UserStatus;
 import jakarta.persistence.*;
 
 @Entity
@@ -10,24 +12,24 @@ public class UserEntity {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @Column(name="login")
+    @Column(name = "login")
     private String login;
 
-    @Column(name="password")
+    @Column(name = "password")
     private String password;
 
-    @Column(name="name")
+    @Column(name = "name")
     private String name;
 
-    @Column(name="email")
+    @Column(name = "email")
     private String email;
 
     @Enumerated(EnumType.STRING)
-    @Column(name="role")
+    @Column(name = "role")
     private UserRole role;
 
     @Enumerated(EnumType.STRING)
-    @Column(name="status")
+    @Column(name = "status")
     private UserStatus status;
 
     public UserEntity() {

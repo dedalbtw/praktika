@@ -1,9 +1,10 @@
-package com.example.publishsystem;
+package com.example.publishsystem.records;
+
+import com.example.publishsystem.enums.PublicationStatus;
 
 import java.time.LocalDate;
-import java.util.Date;
 
-public  record Publication(
+public record Publication(
         Long ID,
         Long userID,
         LocalDate creationDate,
@@ -12,5 +13,5 @@ public  record Publication(
         String description,
         Long price,
         PublicationStatus status
-        ) {
+) {
 }
